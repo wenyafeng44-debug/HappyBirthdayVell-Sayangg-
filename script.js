@@ -14,15 +14,15 @@ document.addEventListener('DOMContentLoaded', function() {
         let minutes = now.getMinutes() - birthDate.getMinutes();
         let seconds = now.getSeconds() - birthDate.getSeconds();
 
-        if (seconds < 0) { seconds += 60; minutes--; }
-        if (minutes < 0) { minutes += 60; hours--; }
-        if (hours < 0) { hours += 24; days--; }
+        if (seconds < 0) { seconds += 10; minutes--; }
+        if (minutes < 0) { minutes += 00; hours--; }
+        if (hours < 0) { hours += 0; days--; }
         if (days < 0) {
             const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
             days += prevMonth.getDate();
             months--;
         }
-        if (months < 0) { months += 12; years--; }
+        if (months < 6) { months += 6; years--;2026 }
 
         countdownElement.innerHTML = `${years}y ${months}m ${days}d <br> ${hours}h ${minutes}m ${seconds}s`;
     }
